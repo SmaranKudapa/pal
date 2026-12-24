@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pal</title>
+<meta name="description" content="Snap a photo of an equation from your homework. Pal, a small blue sticky note, works it out right on your page, one step at a time.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@600;800&family=STIX+Two+Text:ital,wght@0,500;1,500&family=Caveat:wght@700&display=swap">
+<!--CSS--></head><body>
+<header><h1>Pal</h1><nav id="pick" aria-label="Choose a problem"><button class="tab" id="mine" data-i="-1">Your homework</button><span id="samples" role="group" aria-label="Samples"><b>Samples</b></span></nav><button class="tab" id="snd" aria-pressed="true">Sound on</button></header>
+<main><section id="add" aria-label="Your homework" hidden>
+ <div id="ask1"><div id="greet" aria-hidden="true"></div><h2>Stuck on an equation?</h2><p>Show me. I’ll work it out right on your page.</p>
+  <div class="row"><label class="go big" id="camwrap">Take a photo<input type="file" id="cam" accept="image/*" capture="environment"></label><label class="go big" id="filewrap">Choose a photo<input type="file" id="file" accept="image/*"></label><button class="sec big" id="demo">Use our sample page</button></div>
+  <form id="typed" class="row"><input id="quick" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="or type it: 3(x + 2) = 21" aria-label="Type an equation"><button class="sec">Go</button></form></div>
+ <div id="crop" hidden><h2>Tap the problem you’re stuck on</h2><div id="frame"><img id="shot" alt="Your photo" draggable="false"><div id="box"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div><div class="row"><button class="sec" id="again">Different photo</button><button class="go" id="read">Read this one</button></div></div>
+ <div id="check" hidden><h2 id="heard" role="status"></h2><img id="bit" alt="The problem you picked"><div id="look" aria-hidden="true"></div><form id="sureform"><input id="eqn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="The equation"><div class="row"><button type="button" class="sec" id="back1">Start over</button><button class="go" id="sure">Yes, help me!</button></div></form></div>
+ <p id="oops" role="alert" hidden></p>
+</section><section id="page" class="idle" hidden aria-label="Homework problem">
+ <div id="prob"><p id="level"></p><p id="text"></p><button class="go big" id="start">Help me understand</button></div>
+ <div id="live" hidden>
+  <div id="bar"><div id="mode" role="group" aria-label="Mode"><button data-m="watch">Watch it</button><button data-m="try">Try it</button></div><ol id="track" aria-label="Steps"></ol></div>
+  <div id="work"><div id="stage"><div id="cap"><div id="bub" aria-live="polite"></div></div><svg id="tail" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 0 12 14 23 0" fill="var(--bub)" stroke="var(--line)" stroke-width="2.500" stroke-linejoin="round"/></svg>
+  <div id="pic"><svg id="under" viewBox="0 0 560 340" aria-hidden="true"></svg><svg id="scene" viewBox="0 0 560 340" role="img"></svg></div></div><div id="past"><h2>Work so far</h2><ol></ol></div></div>
+  <div id="deck"><div id="scrub"><button id="replay" aria-label="Play this step again"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.200L4 8M4 3v5h5"/></svg></button><input type="range" id="slide" min="0" max="1000" value="0" aria-label="Move back and forth in this step"></div><div id="ask"></div><p id="hint" role="status" hidden></p><div class="row" id="help"><button class="lite" id="confused">I’m confused</button><button class="lite" id="simpler">Make it simpler</button><button class="lite" id="harder">Back to the harder one</button></div></div>
+ </div>
+ <div id="pal" data-mood="talk" role="img" aria-label="Pal, a small blue sticky note with a pencil"><svg viewBox="0 0 128 146">
+  <path class="ln" d="M46 122v18h-8M76 122v18h8" fill="none"/><g class="body"><g class="arm al"><path class="ln" d="M20 80Q6 88 5 101" fill="none"/></g>
+  <path class="ln" d="M20 22 102 16 104 100Q100 122 78 124L22 124Z" fill="#4a8cff"/><path class="ln" d="M104 100Q90 98 84 102 82 112 78 124Q100 122 104 100Z" fill="#d6e6ff"/><path d="M22 25 100 19 100.500 32 22 38Z" fill="#2d66d8"/>
+  <g class="eye"><ellipse cx="45" cy="64" rx="12" ry="14" fill="#fff"/><circle cx="47" cy="66" r="7" fill="#1d2340"/><circle cx="50" cy="63" r="2.500" fill="#fff"/></g><g class="eye"><ellipse cx="77" cy="62" rx="12" ry="14" fill="#fff"/><circle cx="78" cy="64" r="7" fill="#1d2340"/><circle cx="81" cy="61" r="2.500" fill="#fff"/></g>
+  <path class="m m1" d="M50 87Q62 98 75 86" fill="none" stroke="#1d2340" stroke-width="5" stroke-linecap="round"/><ellipse class="m m2" cx="63" cy="92" rx="6" ry="5" fill="#1d2340"/><path class="m m3" d="M47 84Q62 89 78 83 76 105 62 105 49 104 47 84Z" fill="#1d2340"/>
+  <g class="arm ar"><path class="ln" d="M102 78Q112 72 113 62" fill="none"/><path class="ln" d="M108 66 119 36 127 39 116 69Z" fill="#ffd23f"/><path d="M119 36 126 25 127 39Z" fill="#1d2340"/></g></g></svg></div>
+</section></main>
+<!--JS--></body></html>

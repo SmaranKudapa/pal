@@ -1,0 +1,2 @@
+globalThis.DEBUG=1;const fs=require('fs');eval(fs.readFileSync(__dirname+'/../src/solver.js','utf8'));
+for(const s of process.argv.slice(2)){console.log('\n###',s);try{const p=Solver.lesson(s);p.v.forEach((v,i)=>{console.log(' v'+i,v.text[1][0],' => ',v.ans);if(!i){v.lines.forEach((l,j)=>console.log('   ',j,l.replace(/#\w+/g,'')));v.steps.forEach(q=>console.log('     *',q.from+'>'+q.to,q.t,'|',q.say,'|',q.q,'|',q.opts?JSON.stringify(q.opts)+'@'+q.a:q.a,JSON.stringify(q.no)))}})}catch(e){console.log('  !!',e instanceof Unsolved?e.message:e.stack.slice(0,500))}}

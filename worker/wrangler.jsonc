@@ -1,0 +1,10 @@
+{
+  "name": "pal-reader",
+  "main": "reader.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    { "name": "PER_PERSON", "namespace_id": "4801", "simple": { "limit": 12, "period": 60 } },
+    { "name": "EVERYONE", "namespace_id": "4802", "simple": { "limit": 60, "period": 60 } }
+  ]
+}

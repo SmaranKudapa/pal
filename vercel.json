@@ -1,0 +1,6 @@
+{
+  "buildCommand": "node build.js",
+  "outputDirectory": "public",
+  "framework": null,
+  "rewrites": [{ "source": "/api/read", "destination": "https://pal-reader.bouse.workers.dev/" }]
+}
