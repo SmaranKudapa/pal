@@ -2,7 +2,7 @@
 
 **Take a photo of the equation you're stuck on. Pal works it out right on your page, one step at a time.**
 
-- Live site: PAL_SITE
+- Live site: https://pal-three-chi.vercel.app
 - Code: https://github.com/SmaranKudapa/pal
 - Theme: Explain and Explore
 - Submission type: App / software

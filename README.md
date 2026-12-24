@@ -8,6 +8,8 @@ Pal is a small blue sticky note with a pencil. He circles the number, crosses ou
 
 Made for [ConstructEd 2026](https://constructed-2026.devpost.com/), theme *Explain and Explore*.
 
+**Live site:** https://pal-three-chi.vercel.app
+
 ## Try it in a minute
 
 1. Open the site and press **Use our sample page**.
