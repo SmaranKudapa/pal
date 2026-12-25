@@ -27,7 +27,10 @@ Pal is a small blue sticky note with a pencil. You photograph your page and tap 
 2. **He works on the page.** He circles the number, writes "· 4" on both sides, crosses out what cancels, and writes the next line underneath. Your own handwritten symbols slide down into the next line, so nothing appears from nowhere.
 3. **He barely talks.** Each step gets four words at most. The picture does the explaining.
 4. **You take over.** In *Watch it*, you see each step happen, and you can drag it back and forth. In *Try it*, he stops and asks before every step. A wrong answer gets a short nudge about that mistake ("4 is dividing."), not the solution.
-5. **Simpler is a choice.** If it's still too much, "Make it simpler" gives you an easier version of the same problem. It never happens on its own, because being handed the easy version when you didn't ask feels bad.
+5. **He shows why.** Tap "I'm confused" and he draws a different picture of that same step: a scale that has to stay level, a bar shared into equal parts, a grid that shows where the factors of a quadratic come from.
+6. **Simpler is a choice.** If it's still too much, "Make it simpler" gives you an easier version of the same problem. It never happens on its own, because being handed the easy version when you didn't ask feels bad.
+
+**No homework handy?** The first screen has four sample homework photos with 16 problems. Tap one to use it, or save it and upload it like your own.
 
 There are also six built-in samples, from Grade 5 fractions to a differential equation. They show the same idea with brownies, bikes, ladders and tanks of salty water.
 
@@ -54,10 +57,12 @@ I used Claude to write much of the code. The idea, the design decisions and the 
 
 | What | Result |
 |---|---|
-| Random equations solved, every line checked with numbers | 3,798 equations, 57,194 lines, 0 false lines |
-| Questions checked for a correct answer and a helpful reply to each wrong choice | 22,035, 0 problems |
+| Random equations solved, every line checked with numbers | 3,798 equations, 60,665 lines, 0 false lines |
+| Questions checked for a correct answer and a helpful reply to each wrong choice | 24,632, 0 problems |
+| "I'm confused" pictures drawn, with the sums in them checked | 15,035 pictures, 0 problems |
+| The 16 problems on the sample homework photos, wrong answers included | 16 of 16 played to the right answer, at phone and laptop size |
 | Made-up photos in 7 handwriting styles: every symbol matched one by one | 69 of 70 |
-| Whole lessons played in a real browser, at phone and laptop size | 130 steps answered wrong and then right, plus 30 photo runs, no errors |
+| Whole lessons played in a real browser, at phone and laptop size | 145 steps answered wrong and then right, plus 30 photo runs, no errors |
 
 **Not tested yet:** whether students learn more with it. The photos in my tests use handwriting fonts, not real students' pages, so real handwriting will be harder. I'd rather say that here than have you find it.
 

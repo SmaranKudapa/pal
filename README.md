@@ -12,11 +12,11 @@ Made for [ConstructEd 2026](https://constructed-2026.devpost.com/), theme *Expla
 
 ## Try it in a minute
 
-1. Open the site and press **Use our sample page**.
-2. Tap a problem, then **Read this one**, then **Yes, help me!**
+1. Open the site and tap one of the four **sample homework photos**. (Or press **Save**, then **Choose a photo**, to upload it like your own.)
+2. Tap any of its problems, then **Read this one**, then **Yes, help me!**
 3. Watch, or switch to **Try it** and answer a question at every step.
 
-No page handy? Type an equation, or open one of the six **Samples**, from Grade 5 fractions to differential equations.
+Stuck on a step? **I’m confused** draws a different picture of why it works. You can also type an equation, or open one of the six **Samples**, from Grade 5 fractions to differential equations.
 
 ## How it works
 
@@ -47,10 +47,12 @@ Open `public/index.html` in any browser. Typing works right away. Reading photos
 
 - `test/samples.js` recomputes every sample answer separately and checks every line of algebra with numbers.
 - `test/fuzz.js` makes 4,000 random equations and checks every line, question, hint and mark.
+- `test/why.js` draws every “I’m confused” picture and checks the sums in it.
+- `test/homework.py` plays all 16 problems on the sample homework photos, from tap to answer.
 - `test/play.py` clicks through the whole app in a real browser at phone size, wrong answers included.
 - `test/match.py` checks how well Pal finds symbols in fake photos in seven handwriting styles.
 
-The sample pages are made with handwriting fonts. They aren't real students' work.
+The sample photos are made with handwriting fonts and Blender. They aren't real students' work.
 
 ## Made with
 

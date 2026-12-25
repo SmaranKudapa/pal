@@ -1,5 +1,5 @@
 // Checks lesson data against independent arithmetic, that every line of algebra is true, and that every picture draws.
-const fs=require('fs');const src=['shapes','equation','data','solver','draw','app'].map(f=>fs.readFileSync(__dirname+'/../src/'+f+'.js','utf8')).join('\n').replace(/if\(typeof document!=='undefined'\)\{[\s\S]*$/,'')+'\n'+fs.readFileSync(__dirname+'/../src/ink.js','utf8');eval(src);
+const fs=require('fs');const src=['shapes','equation','data','solver','why','draw','app'].map(f=>fs.readFileSync(__dirname+'/../src/'+f+'.js','utf8')).join('\n').replace(/if\(typeof document!=='undefined'\)\{[\s\S]*$/,'')+'\n'+fs.readFileSync(__dirname+'/../src/ink.js','utf8');eval(src);
 const y=x=>Math.sqrt(100-x*x);
 const want=[[[3-1,1,8/4,8-2,3*4,1],[12-12/3,8-8/4],[12-4-2]],[[8+7,30/(8+7),8*30/15],[30/15],[8*2]],[[y(6),0,2*6*1,0,12/(2*y(6))],[y(6),y(6)-y(7)],[y(6)]],[[1,20*5/100,10*5/100,1,20*Math.exp(-1)],[20-20/20,19-19/20],[20/2,20/4]],[[1,0,1,0,0,0,1,3/Math.exp(0),1],[1,0,3-0,0],[0]],[[1,32-5,27/3,1],[32-5,27/3],[9-5]]];
 let bad=0,n=0,words=0,nl=0;const B=(...a)=>{bad++;console.log(...a)};

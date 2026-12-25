@@ -58,7 +58,7 @@ if __name__=='__main__':
     os.makedirs('test/out',exist_ok=True)
     k=['3(x+2)=21','5x-7=2x+8','(3x^2+5)/4=8','x^2+5x+6=0']
     it=[{'at':(210,150,82),'ink':['Math  p. 48']},{'at':(990,150,64),'ink':['Dec 18']}]+[y for i,e in enumerate(k) for y in({'at':(180,400+i*385,82),'ink':[f'{i+1})']},{'at':(330,400+i*385,112),'ink':EQ[e]})]
-    page('src/sample-page.jpg',it,'kalam',3,wt=6,photo=66)
+    pass
     t=[]
     for h in['kalam','indie-flower','patrick-hand','nanum-pen-script','shadows-into-light','gochi-hand','reenie-beanie']:
         for i in range(2):

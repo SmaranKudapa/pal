@@ -95,6 +95,7 @@ ruby{ruby-align:center}rt{font-size:14px;line-height:1;color:var(--pen);font-wei
 .lite{background:none;border:0;min-height:44px;padding:6px 10px;font-weight:600;font-size:17px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 @media(max-width:560px){#pal{width:40px}.go,.sec,.opt{padding-inline:16px}.lite{font-size:16px;padding-inline:6px}}
 
+#why{max-width:560px;width:100%;margin:auto;border:3px solid var(--line);border-radius:18px;background:var(--bub);padding:12px 14px 8px;cursor:pointer;animation:add .35s cubic-bezier(.34,1.56,.64,1)}#why p{margin:0 0 4px;text-align:center;text-wrap:balance;line-height:1.35}#why svg{display:block;width:100%;height:auto}#why text{font-weight:800}
 /* your own homework */
 #pick{align-items:center}#samples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-left:14px;border-left:2.5px solid var(--line);margin-left:6px}#samples b{font:600 16px/1 Grandstander,"Trebuchet MS",sans-serif;padding-top:3px;margin-right:2px}
 #mine[aria-pressed=false]{background:var(--go);color:#fff;border-color:var(--goedge)}
@@ -112,3 +113,9 @@ ruby{ruby-align:center}rt{font-size:14px;line-height:1;color:var(--pen);font-wei
 #oops{margin:18px auto 0!important;padding:10px 16px;border-radius:12px;background:var(--bub);max-width:520px;font-size:18px!important}
 @media(max-width:560px){#samples{padding:0;border:0;margin:0;gap:6px}#mine{flex:1 0 100%}}
 @media(min-width:900px){#pick,#samples{flex-wrap:nowrap}#pick .tab{padding-inline:11px;font-size:15px;white-space:nowrap}}
+
+/* sample homework photos, lying on the page like prints */
+#tray{margin-top:30px;border-top:3px dashed var(--soft);padding-top:22px}#tray h3{font:600 21px/1.2 Grandstander,"Trebuchet MS",sans-serif;margin:0 0 16px}#tray ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:760px;margin-inline:auto}
+#tray li{display:grid;gap:4px;align-content:start}#tray button{display:grid;gap:8px;padding:8px 8px 7px;border:2.5px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:0 5px 0 var(--line);font-weight:600;font-size:16px;line-height:1.15;transition:translate .15s,rotate .15s}#tray li:nth-child(odd) button{rotate:-1.6deg}#tray li:nth-child(even) button{rotate:1.4deg}#tray img{display:block;width:100%;height:auto;border-radius:6px}#tray button:active{translate:0 4px;box-shadow:0 1px 0 var(--line)}@media(hover:hover){#tray button:hover{rotate:0deg;translate:0 -4px}}
+#tray a{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:44px;color:inherit;font:600 16px Grandstander,"Trebuchet MS",sans-serif;text-underline-offset:4px;text-decoration-thickness:2px}#all{margin-top:6px}
+@media(max-width:620px){#tray ul{grid-template-columns:1fr 1fr;gap:14px 16px;max-width:360px}}

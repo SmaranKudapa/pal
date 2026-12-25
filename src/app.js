@@ -7,6 +7,7 @@ const TX=(a,b,g)=>a+(b-a)*g,LOOK={
  tank:(()=>{const X=t=>318+t*5.4,Y=t=>274-192*Math.exp(-t/20)+13;return{sl:()=>[46,262],ax:(s,g)=>[288,TX(90,190,g)],t:s=>[X(s.t)-2,Y(s.t)],tan:s=>[X(s.t)+4,Y(s.t)+3],ln:(s,g)=>[X(20*g),TX(92,274,g)],rule:()=>[352,120],cv:(s,g)=>[X(28*g),Y(28*g)],val:()=>[X(20),Y(20)+4]}})(),
  eq(s,g,q,v,key,to){const W=(x,y)=>[x*DRAW.at[2]+DRAW.at[0],y*DRAW.at[2]+DRAW.at[1]],ln=l=>lineAt(v,l,280,92+134*l,SIZE[v.skin]),bb=(l,ids)=>{const e=ln(l).filter(t=>!ids||!t.bar&&ids.includes(t.i)).map(edge);return[Math.min(...e.map(t=>t.x0)),Math.max(...e.map(t=>t.x1)),Math.max(...e.map(t=>t.y1))]};
   if(key==='k'){const b=bb(q.from+to.k);return W(TX(b[0],b[1],g)+6,b[2]+9)}
+  if(key==='ht'||key==='hs'){const d=q.hunt,n=d?.rows.length||1,c=d&&d.i>=0&&key==='hs'&&g>.8?d.i:Math.min(n-1,Math.floor(g*n));return[34+138+(340/n)*(c+.5),278]}if(key==='fm')return[TX(180,430,g),296];
   if(key==='st')return[466,TX(255,120,g)];if(key==='sq')return[422,150];if(key==='gr'||key==='fam')return[330,130];if(key==='cur')return[434,220];if(key==='tn')return[330,190];
   const m=q.ann.filter(a=>a.by===key&&!(a.type==='arc'&&!a.below)).flatMap(a=>Array.isArray(a.each)?a.each.filter(i=>i.length).map(i=>({...a,ids:i})):a.each||a.type==='hl'?a.ids.map(i=>({...a,ids:[i]})):[a]);if(!m.length)return null;
   const j=Math.min(m.length-1,Math.floor(g*m.length)),f=g*m.length-j,a=m[j],b=bb(a.l,a.ids);let x=(b[0]+b[1])/2;if(a.type==='arc'){const t=bb(a.l,[a.to]);x=TX(x,(t[0]+t[1])/2,g);return W(x,b[2]+TX(12,64,Math.min(1,g*2)))}if(a.type==='strike')return W(TX(b[0],b[1],Math.min(1,f)),b[2]+8);return W(x+(a.type==='hl'?6:0),b[2]+(a.type==='flow'?18:12))}};
@@ -34,7 +35,7 @@ function backing(){const PG=V().page||PAGE,p=Pr().scene==='eq'&&V().photo||'',u=
 function assemble(){const k=[...$('scene').children].filter(e=>e.tagName!=='defs'),n=k.length;k.forEach((e,i)=>{const g=Math.max(0,Math.min(1,(build*(n+3)-i)/3));if(g<1){e.style.opacity=g*(+e.getAttribute('opacity')||1);if(i)e.style.translate=`0 ${-(1-g)*34}px`}})}
 /* nothing on the stage ever sits completely still */
 {let was=0;const idle=n=>{if(st.p>=0&&(st.on||Pr().scene==='eq')&&(plan||opening)&&!still.matches&&!document.hidden&&n-was>45){was=n;paint()}requestAnimationFrame(idle)};requestAnimationFrame(idle)}
-function settle(){const s={...V().start};V().steps.slice(0,I()).forEach(q=>[...q.pre,...q.go].forEach(({d,fx,...to})=>Object.assign(s,to)));if(Pr().scene==='eq'){const p=V().steps[I()-1];Object.assign(s,{k:0,u:0,w:0,x1:0,x2:0,st:0,sq:0,r:p&&p.to>p.from?1:0})}return s}
+function settle(){const s={...V().start};V().steps.slice(0,I()).forEach(q=>[...q.pre,...q.go].forEach(({d,fx,...to})=>Object.assign(s,to)));if(Pr().scene==='eq'){const p=V().steps[I()-1];Object.assign(s,{k:0,u:0,w:0,x1:0,x2:0,st:0,sq:0,ht:0,hs:0,fm:0,r:p&&p.to>p.from?1:0})}return s}
 /* ---------- Pal ---------- */
 const mood=m=>$('pal').dataset.mood=m;
 const TIP=[.985,.17],put=(x,y,r=0,f=1)=>$('pal').style.transform=`translate(${q3(x)}px,${q3(y)}px) rotate(${q3(r)}deg) scaleX(${q3(f)})`;
@@ -87,12 +88,12 @@ function stateAt(t){const s={...plan.base};for(const g of plan.L){if(t<=g.a)brea
 const limit=()=>st.mode==='try'&&!st.won?plan.mid:plan.end;
 function seek(t){const was=tp;tp=t;S=stateAt(t);paint();const p=t/limit()*1000||0;$('slide').value=p;$('slide').style.setProperty('--p',p/10+'%');aim=null;acted=performance.now()}
 async function roll(id,to,rate=1){if(still.matches){seek(to);return rest(id,400)}let c=clock;await new Promise(ok=>{const f=()=>{if(id!==job)return;const n=Math.min(to,tp+(clock-c)*rate);c=clock;for(const g of plan.L)if(g.fx&&g.a>=tp&&g.a<n)fx(g.fx);seek(n);n>=to?ok():requestAnimationFrame(f)};f()})}
-async function run(open){pos??=[40,200];if(opening){opening=false;build=1;$('mode').classList.remove('wait');look()}const id=++job,q=step();plan=timeline();tp=0;Object.assign(st,{won:false,tries:0,end:false});seek(0);mood('talk');
+async function run(open){whyOff();pos??=[40,200];if(opening){opening=false;build=1;$('mode').classList.remove('wait');look()}const id=++job,q=step();plan=timeline();tp=0;Object.assign(st,{won:false,tries:0,end:false});seek(0);mood('talk');
  if(!open){hint();speak(q);track();deck(st.mode==='try'?'ask':'');text(q.marks);aim=$('text').querySelector('.k.lit');await rest(id,aim?1300:500);aim=null}
  await roll(id,plan.mid);if(st.mode==='watch'){await roll(id,plan.end);finish()}}
 /* everything a finished step leaves behind */
 function finish(){acted=performance.now();if(st.won&&st.mode==='watch')return;st.far[st.v]=Math.max(st.far[st.v],I()+1);track(true);if(st.mode==='watch'){st.won=true;fx('yes');const b=$('ask').querySelector('.lock');if(b){b.classList.remove('lock');b.classList.add('come')}}else if(!$('ask').querySelector('.nav')){mood('talk');const n=nextBtn(),r=row(backBtn(),n);r.classList.add('nav');$('ask').append(r);n.focus({preventScroll:true})}}
-async function right(){const id=++job,q=step(),a=$('ask');st.won=true;$('hint').classList.add('old');if(!q.no||!Object.values(q.no).includes($('hint').dataset.t))hint();fx('yes');mood('yay');$('confused').hidden=true;
+async function right(){whyOff();const id=++job,q=step(),a=$('ask');st.won=true;$('hint').classList.add('old');if(!q.no||!Object.values(q.no).includes($('hint').dataset.t))hint();fx('yes');mood('yay');$('confused').hidden=true;
  a.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;b.classList.toggle('ok',i===q.a)});const n=$('ans');if(n){n.readOnly=true;n.classList.add('ok');n.form.querySelector('.go').hidden=true}[...a.children].slice(1).forEach(e=>e.remove());
  seek(plan.mid);await rest(id,350);await roll(id,plan.end);finish()}
 $('slide').oninput=e=>{job++;seek(e.target.value/1000*limit());if(tp>=limit()-1&&(st.mode==='watch'||st.won)||st.mode==='try'&&st.won)finish()};
@@ -115,7 +116,7 @@ async function intro(){const id=++job,q=step(),eq=Pr().scene==='eq';opening=true
 const parseCount=v=>lineAt(v,0,280,92,SIZE[v.skin]).filter(t=>!t.bar||v.photo&&INKS[v.photo]).length;
 function wrong(k){const q=step();st.tries++;fx('no');mood('think');const near=q.opts?q.no[k]:Object.entries(q.no).find(([n])=>Math.abs(n-k)<.011)?.[1];hint(near||(isNaN(k)?'Type a number, like 12 or 3/4.':'Not quite. Look again!'));if(st.tries===3)$('ask').append(row(btn('lite','Show me',()=>right())));setTimeout(()=>{if(!st.won)mood('talk')},1400)}
 function next(){if(I()+1<V().steps.length){st.at[st.v]++;st.far[st.v]=Math.max(st.far[st.v],I());run()}else finale()}
-async function finale(){++job;st.at[st.v]=V().steps.length-1;plan=timeline();st.won=true;seek(plan.end);st.end=true;hint();text(step().marks);track(true);deck('end');$('bub').replaceChildren(line('q',V().ans));settleTail();mood('yay');fx('win');confetti()}
+async function finale(){whyOff();++job;st.at[st.v]=V().steps.length-1;plan=timeline();st.won=true;seek(plan.end);st.end=true;hint();text(step().marks);track(true);deck('end');$('bub').replaceChildren(line('q',V().ans));settleTail();mood('yay');fx('win');confetti()}
 function jump(i){st.at[st.v]=i;run()}
 function setMode(m){fx('tap');st.mode=m;st.at[st.v]=st.far[st.v]=0;run()}
 function level(d){fx('whoosh');st.v+=d;look();if(d>0||st.at[st.v]>=V().steps.length)st.at[st.v]=st.far[st.v]=0;run()}
@@ -125,7 +126,12 @@ function open(i){job++;opening=false;build=1;Object.assign(st,{p:i,v:0,at:[0,0,0
 /* an equation problem rests as the whole homework page */
 function rest0(){if(Pr().scene!=='eq')return;plan=timeline();S=stateAt(0);S.cam=0;paint()}
 $('start').onclick=intro;
-$('confused').onclick=async()=>{const id=++job;fx('tap');mood('talk');seek(0);await roll(id,limit(),.45);if(st.won||st.mode==='watch')finish()};
+/* a picture of why this step works; the answer itself stays hidden while it is still being asked for */
+let whyJob=0;const whyOff=()=>{whyJob++;$('why').hidden=true;$('confused').textContent='I’m confused';$('confused').setAttribute('aria-expanded',false)};
+async function whyPlay(){const me=++whyJob,[kind,d,say]=step().w,hide=st.mode==='try'&&!st.won,A=t=>String(t).replace(/~([^\s=]+(?:\s*√\S+)?)/g,(m,x)=>hide?'?':x),svg=$('why').querySelector('svg'),draw=g=>svg.innerHTML=WHY[kind](d,g,A);$('why').querySelector('p').textContent=say;svg.setAttribute('aria-label',say);if(still.matches)return draw(1);const t0=clock,ms=4600;let was=-1;await new Promise(ok=>{const f=()=>{if(me!==whyJob)return;const g=Math.min(1,(clock-t0)/ms),b=Math.floor(g*4);if(b!==was&&b<4){was=b;fx('pop')}draw(g);g<1?requestAnimationFrame(f):ok()};f()})}
+$('why').onclick=()=>{fx('tap');whyPlay()};
+/* the step waits while the picture is open, and carries on afterwards */
+$('confused').onclick=async()=>{fx('tap');const id=++job;if(!$('why').hidden){whyOff();mood('talk');aim=null;await roll(id,limit());if(st.won||st.mode==='watch')finish();return}mood('think');$('why').hidden=false;$('confused').textContent='Got it';$('confused').setAttribute('aria-expanded',true);aim=$('why').querySelector('svg');$('why').scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'});await whyPlay();if(id===job)mood('talk')};
 $('simpler').onclick=()=>level(1);$('harder').onclick=()=>level(-1);
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 addEventListener('keydown',e=>{if(!st.on||opening||e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=[...$('ask').querySelectorAll('button')].find(b=>d>0?b.matches('.next:not(.lock)'):b.textContent==='Back');if(b&&!b.disabled){e.preventDefault();b.click()}});

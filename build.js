@@ -1,5 +1,10 @@
 // Puts the files in src/ together into one page: public/index.html. No packages needed.
 const fs=require('fs'),r=f=>fs.readFileSync(__dirname+'/src/'+f,'utf8'),b=f=>'data:image/jpeg;base64,'+fs.readFileSync(__dirname+'/src/'+f).toString('base64');
-const js=['shapes.js','equation.js','ink.js','data.js','solver.js','draw.js','app.js'].map(r).join('\n').replace('/*HOMEWORK*/',()=>b('homework.jpg')).replace('/*PHOTO*/',()=>"const PAGEPIC='"+b('sample-page.jpg')+"';\n"+r('photo.js'));
+const js=['shapes.js','equation.js','ink.js','data.js','solver.js','why.js','draw.js','app.js'].map(r).join('\n').replace('/*HOMEWORK*/',()=>b('homework.jpg')).replace('/*PHOTO*/',()=>r('photo.js'));
 const html=r('page.html').replace('<!--CSS-->',()=>'<style>\n'+r('style.css')+'</style>').replace('<!--JS-->',()=>'<script>\n{\n'+js+'}\n</script>\n');
-fs.mkdirSync(__dirname+'/public',{recursive:true});fs.writeFileSync(__dirname+'/public/index.html',html);console.log('public/index.html',Math.round(html.length/1024)+' KB');
+const out=__dirname+'/public',pics=fs.readdirSync(__dirname+'/src/samples').sort();fs.mkdirSync(out+'/samples',{recursive:true});pics.forEach(f=>fs.copyFileSync(__dirname+'/src/samples/'+f,out+'/samples/'+f));
+/* all the full-size sample photos in one zip (stored, since a JPG is already compressed) */
+const crc=u=>{let c=~0;for(const x of u){c^=x;for(let i=0;i<8;i++)c=c&1?c>>>1^0xEDB88320:c>>>1}return~c>>>0},zip=L=>{const A=[],D=[];let at=0;for(const[n,u]of L){const nm=Buffer.from(n),h=Buffer.alloc(26);h.writeUInt16LE(20,0);h.writeUInt16LE(0x5a21,8);h.writeUInt32LE(crc(u),10);h.writeUInt32LE(u.length,14);h.writeUInt32LE(u.length,18);h.writeUInt16LE(nm.length,22);const c=Buffer.alloc(16);c.writeUInt32LE(at,12);const v=Buffer.from([20,0]);A.push(Buffer.from('PK\x03\x04','latin1'),h,nm,u);D.push(Buffer.from('PK\x01\x02','latin1'),v,h,c.subarray(2),nm);at+=30+nm.length+u.length}
+ const d=Buffer.concat(D),e=Buffer.alloc(22);e.write('PK\x05\x06',0,'latin1');e.writeUInt16LE(L.length,8);e.writeUInt16LE(L.length,10);e.writeUInt32LE(d.length,12);e.writeUInt32LE(at,16);return Buffer.concat([...A,d,e])};
+fs.writeFileSync(out+'/samples/pal-homework-photos.zip',zip(pics.filter(f=>!f.includes('-small')).map(f=>['pal-homework-'+f,fs.readFileSync(__dirname+'/src/samples/'+f)])));
+fs.writeFileSync(__dirname+'/public/index.html',html);console.log('public/index.html',Math.round(html.length/1024)+' KB');
