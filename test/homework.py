@@ -1,8 +1,8 @@
 # Every problem on every sample homework photo: tap it, read it, find its symbols, open every "I'm confused" picture, answer wrong then right, reach the answer.
 # The reader's reply is stood in for here. Run it against the live reader by opening the site itself.
 import sys,os,json,base64,io;sys.path.insert(0,os.path.dirname(__file__));from browser import *;from PIL import Image,ImageDraw
-HW={'algebra':[('3(x+2)=21',.473,.270,'x = 5'),('5x-7=2x+8',.46,.417,'x = 5'),('(3x^2+5)/4=8',.40,.55,'x = 3 or −3'),('x^2+5x+6=0',.407,.715,'x = −2 or −3')],
-'fractions':[('x/2+x/3=5',.383,.280,'x = 6'),('(x+4)/3=5',.374,.426,'x = 11'),('12/(x+1)=4',.374,.578,'x = 2'),('3/x=2/(x+1)',.386,.73,'x = −3')],
+HW={'algebra':[('3(x+2)=21',.473,.270,'x = 5'),('5x-7=2x+8',.46,.417,'x = 5'),('(3x^2+5)/(4) = 8',.40,.55,'x = 3 or −3'),('x^2+5x+6=0',.407,.715,'x = −2 or −3')],
+'fractions':[('(x/2) + (x/3) = 5',.383,.280,'x = 6'),('(x+4)/(3)=5',.374,.426,'x = 11'),('12/(x+1)=4',.374,.578,'x = 2'),('(3/x)=(2/(x+1))',.386,.73,'x = −3')],
 'squares-and-roots':[('2(x-3)^2=18',.414,.28,'x = 6 or 0'),('sqrt(x+1)=4',.38,.428,'x = 15'),('x^2-9x+20=0',.45,.573,'x = 4 or 5'),('(x+3)^2=16',.423,.724,'x = 1 or −7')],
 'mixed-review':[('-4x+9=33',.43,.28,'x = −6'),('1.5x+2=5',.43,.428,'x = 2'),('|x-2|=5',.40,.573,'x = 7 or −3'),('2^x=16',.35,.722,'x = 4')]}
 SL="v=>{const s=document.querySelector('#slide');s.value=v;s.dispatchEvent(new Event('input'))}"
