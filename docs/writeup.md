@@ -60,7 +60,7 @@ I used Claude to write much of the code. The idea, the design decisions and the 
 | Random equations solved, every line checked with numbers | 3,798 equations, 60,665 lines, 0 false lines |
 | Questions checked for a correct answer and a helpful reply to each wrong choice | 24,632, 0 problems |
 | "I'm confused" pictures drawn, with the sums in them checked | 15,035 pictures, 0 problems |
-| The 16 problems on the sample homework photos, wrong answers included | 16 of 16 played to the right answer, at phone and laptop size |
+| The 16 problems on the sample homework photos, wrong answers included | 16 of 16 read correctly by the AI on the live site, and 16 of 16 played to the right answer at phone and laptop size |
 | Made-up photos in 7 handwriting styles: every symbol matched one by one | 69 of 70 |
 | Whole lessons played in a real browser, at phone and laptop size | 145 steps answered wrong and then right, plus 30 photo runs, no errors |
 
